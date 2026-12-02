@@ -8,6 +8,12 @@
 
 ## Session Log
 
+### 2026-12-03
+
+- Redesigned the profile around public projects and engineering notes.
+- Checked the learning goals, credentials, and contribution records against their sources.
+- Replaced the broken activity card with public GitHub contribution counts.
+
 ### 2026-07-24
 
 - Moved AWS AI Practitioner from active certification goals to completed.

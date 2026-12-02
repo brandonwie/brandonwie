@@ -10,6 +10,8 @@
 
 ## Completed
 
+- [x] Refresh the profile design and repair the public activity card (2026-12-03)
+
 - [x] Record AWS Certified AI Practitioner exam pass; credential link pending
       (2026-07-24)
 - [x] README elegance overhaul — 147→91 lines, 10→7 sections (2026-03-15)
