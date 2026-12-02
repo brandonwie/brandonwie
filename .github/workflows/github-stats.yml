@@ -1,32 +1,69 @@
-name: Update GitHub Stats Cards
+# must-run: Publish a fresh profile image from GitHub without a local machine.
+name: Update public contribution card
 
 on:
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: profile-stats-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Generate GitHub stats cards
+    name: Generate public contribution card
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v5
 
-      - uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: >-
-            username=brandonwie&show_icons=true&theme=midnight-purple&hide=stars&custom_title=Brandon%27s%20GitHub%20Stats&include_all_commits=true&show=reviews,prs_merged
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Render public totals
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          search_count() {
+            gh api --method GET search/issues -f "q=$1" -F per_page=1 |
+              jq -er '
+                if .incomplete_results == false and
+                   (.total_count | type == "number" and . >= 0 and . == floor)
+                then .total_count
+                else error("GitHub search did not return a complete count")
+                end
+              '
+          }
+
+          scope='author:brandonwie is:public -user:brandonwie'
+          merged=$(search_count "$scope is:pr is:merged")
+          issues=$(search_count "$scope is:issue")
+          cat > profile/stats.svg <<SVG
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-labelledby="title desc">
+            <title id="title">Public contributions</title>
+            <desc id="desc">$merged merged pull requests and $issues issues opened in other owners’ public repositories.</desc>
+            <rect x="0.5" y="0.5" width="639" height="143" rx="11" fill="#151f2c" stroke="#65758a"/>
+            <g font-family="system-ui, sans-serif">
+              <text x="28" y="36" font-size="18" font-weight="600" fill="#f5eee3">Public contributions</text>
+              <text x="28" y="59" font-size="14" fill="#b5c0ce">In other owners’ repositories</text>
+              <path d="M28 75h584" stroke="#45546a"/>
+              <text x="28" y="116" font-size="32" font-weight="700" fill="#f4c485">$merged</text>
+              <text x="112" y="114" font-size="18" fill="#f5eee3">Pull requests merged</text>
+              <text x="348" y="116" font-size="32" font-weight="700" fill="#f4c485">$issues</text>
+              <text x="432" y="114" font-size="18" fill="#f5eee3">Issues opened</text>
+            </g>
+          </svg>
+          SVG
 
       - name: Commit and push
+        shell: bash
         run: |
+          if git diff --quiet -- profile/stats.svg; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "ci: update GitHub stats cards" || exit 0
+          git add profile/stats.svg
+          git commit -m "ci: update public contribution card"
           git push
