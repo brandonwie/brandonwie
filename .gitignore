@@ -5,3 +5,5 @@ graphify-out/
 .code-review-graph/
 # Per-machine symlink to the 3B Codex profile; Codex reads it before AGENTS.md.
 /AGENTS.override.md
+# Fonts the art generator outlines: Instrument Serif (OFL), fetched from google/fonts.
+/tools/art/fonts/
