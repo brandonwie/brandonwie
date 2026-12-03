@@ -4,10 +4,24 @@
 
 - [x] Project initialized with 3B integration
 - [x] GitHub profile README elegance overhaul
-- [x] AWS Certified AI Practitioner exam passed (2026-07-24; credential pending)
+- [x] AWS Certified AI Practitioner exam passed (2026-07-24; credential issued Aug 2026)
 - [x] Film-strip profile redesign (2026-12-03)
 
 ## Session Log
+
+### 2026-12-04
+
+- Reviewed the rebuilt page with independent reviewers and applied the findings
+  they confirmed.
+- Corrected the Codex HUD line: the footer is an experimental mode, so the line
+  now says what every mode does. Rewrote the professional goal from its source.
+- Added a phone cut of the header. Screens up to 640 px wide get a poster with
+  a readable year scale; wider screens keep the wide strip.
+- Set the contribution card in the header's typeface and gave it the header's
+  film geometry. A dependency-free script fills the card in the workflow.
+- Stated the card's scope in the text above it, tidied two alt texts, and
+  centered the three frames.
+- Corrected the AI Practitioner milestone: the credential is issued.
 
 ### 2026-12-03
 
