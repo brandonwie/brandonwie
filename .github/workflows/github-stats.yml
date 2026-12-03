@@ -38,7 +38,9 @@ jobs:
 
           scope='author:brandonwie is:public -user:brandonwie'
           merged=$(search_count "$scope is:pr is:merged")
-          issues=$(search_count "$scope is:issue")
+          # An answer to type-challenges is an issue in that repository, not an
+          # issue report, so the count leaves those out.
+          issues=$(search_count "$scope is:issue -repo:type-challenges/type-challenges")
           node tools/art/fill-card.mjs "$merged" "$issues" "$RUNNER_TEMP/card"
           mv "$RUNNER_TEMP"/card/*.svg profile/
 
