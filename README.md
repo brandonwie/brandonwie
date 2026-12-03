@@ -40,7 +40,7 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | [#5140](https://github.com/rtk-ai/rtk/pull/5140) | Preserved the remaining short-status entries when a filename contains Git’s clean-tree message |
 | [Q00/ouroboros](https://github.com/Q00/ouroboros) | [#1561](https://github.com/Q00/ouroboros/pull/1561) | Honored the dead worktree_cleanup policy + added an `ooo cleanup` CLI to reclaim leaked auto-session worktrees, branches, and locks |
 | [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) | [#70](https://github.com/alexgreensh/token-optimizer/pull/70) | Fixed setup detection for symlinked configs + accurate state reporting |
-| [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) | [#203](https://github.com/jarrodwatts/claude-hud/pull/203) | Fixed zero-byte lock file causing permanent HUD failure |
+| [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) | [#203](https://github.com/jarrodwatts/claude-hud/pull/203) | Fixed a zero-byte lock file that blocked every later usage refresh |
 | [TypeCellOS/BlockNote](https://github.com/TypeCellOS/BlockNote) | [#1589](https://github.com/TypeCellOS/BlockNote/pull/1589) | Docs fix: corrected Styles type definition |
 
 **Issues filed**
@@ -69,7 +69,7 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 **Academic** — I’m studying for a Bachelor of Engineering in Artificial Intelligence at Korea National Open University. My next application target is Georgia Tech’s [online MS in Computer Science](https://omscs.gatech.edu/) for Fall 2027. My study plan includes probability, networking, discrete math, and TOEFL preparation.
 
-**Certifications** — AWS Solutions Architect Associate is on hold. I plan to take Developer Associate after it. Claude Certified Architect (Foundations) is a future goal.
+**Certifications** — AWS Solutions Architect Associate is on hold. I plan to take AWS Developer Associate after it. Claude Certified Architect (Foundations) is a future goal.
 
 **Cloud** — I earned 16 skill badges across 17 completed courses in Google Cloud Study Jam.
 
@@ -84,13 +84,13 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 <details>
 <summary>Credentials from Georgia Tech, AWS, and Coursera</summary>
 
-- **Data Structures & Algorithms Professional Certificate** — Georgia Tech on edX (Jul 2026, 4 courses)
 - **AWS Certified AI Practitioner** (issued Aug 2026)
+- **Data Structures & Algorithms Professional Certificate** — Georgia Tech on edX (Jul 2026, 4 courses)
 - **AWS Certified Cloud Practitioner** (Sep 2025)
 - **Introductory C Programming Specialization** — Duke University on Coursera (Dec 2024)
 - **Nand to Tetris Part I & II** — Hebrew University of Jerusalem on Coursera (Jan–Feb 2021)
 - **Machine Learning** — Stanford University on Coursera, Andrew Ng (Dec 2020)
-- **Object-Oriented Programming in Java Specialization** — Duke University on Coursera (Nov 2020)
+- **Object Oriented Programming in Java Specialization** — Duke University and UC San Diego on Coursera (Nov 2020)
 
 </details>
 
