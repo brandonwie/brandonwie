@@ -36,6 +36,14 @@
 - Updated the account bio beside the README. It now describes current work.
 - Brought the profile sync skill and its sources in line with the page, so
   the next sync keeps the corrected lines.
+- Left the answers posted to type-challenges out of the issue count of the
+  contribution card, and said so in the caption.
+- The card workflow now writes the two counts into the alt text of the card,
+  because the digits in the image are outlines.
+- Removed the duplicate website link from the account's social links, and
+  deleted the unused branch of the retired 3D workflow.
+- Corrected the target term on the About page of brandonwie.dev, so it matches
+  this page.
 
 ### 2026-12-03
 

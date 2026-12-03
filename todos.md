@@ -6,13 +6,18 @@
 
 ## Backlog
 
-- [ ] Bring the About page on brandonwie.dev in line with this page.
-- [ ] Remove the duplicate website link from the account's social links.
-- [ ] Decide whether the card workflow may also write the two counts into the
-      README text, so a screen reader can reach them.
+(none)
 
 ## Completed
 
+- [x] Leave the answers posted to type-challenges out of the issue count of
+      the contribution card (2026-12-04)
+- [x] Write the two counts into the alt text of the contribution card, so a
+      screen reader can reach them (2026-12-04)
+- [x] Bring the About page on brandonwie.dev in line with this page
+      (2026-12-04)
+- [x] Remove the duplicate website link from the account's social links, and
+      delete the unused branch of the retired 3D workflow (2026-12-04)
 - [x] Update the account bio beside the README, and bring the profile sync
       skill and its sources in line with this page (2026-12-04)
 - [x] Apply the confirmed findings of the second page review: phone cut of
