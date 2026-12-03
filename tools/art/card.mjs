@@ -17,7 +17,7 @@ export function cardKit() {
   const digits = {}, advance = {}, kern = {};
   for (const d of DIGITS) {
     digits[d] = textPath(REGULAR, d, size).d;
-    advance[d] = textPath(REGULAR, d, size * fine).width / fine;
+    advance[d] = Math.round(textPath(REGULAR, d, size * fine).width * 10) / (10 * fine);
   }
   for (const a of DIGITS) for (const b of DIGITS) {
     const k = textPath(REGULAR, a + b, size * fine).width / fine - advance[a] - advance[b];
