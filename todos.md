@@ -6,13 +6,6 @@
 
 ## Backlog
 
-- [ ] Update the account bio beside the README: it still describes earlier
-      work. The `gh` token needs the `user` scope
-      (`gh auth refresh -h github.com -s user`).
-- [ ] Land the held B3 commits (branch `chore/session-329c02dc`). They match
-      the project instructions, the profile sync skill and the contribution
-      sources to this page. Until they land, a profile sync could undo the
-      corrected lines.
 - [ ] Bring the About page on brandonwie.dev in line with this page.
 - [ ] Remove the duplicate website link from the account's social links.
 - [ ] Decide whether the card workflow may also write the two counts into the
@@ -20,6 +13,8 @@
 
 ## Completed
 
+- [x] Update the account bio beside the README, and bring the profile sync
+      skill and its sources in line with this page (2026-12-04)
 - [x] Apply the confirmed findings of the second page review: phone cut of
       the contribution card, phone cuts for narrow README columns, corrected
       lines (2026-12-04)

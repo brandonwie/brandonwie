@@ -33,6 +33,9 @@
   list, and the name of the second AWS exam.
 - Ran the commit hooks over the whole repository. They removed one blank line
   from the end of two generator files; the generated images did not change.
+- Updated the account bio beside the README. It now describes current work.
+- Brought the profile sync skill and its sources in line with the page, so
+  the next sync keeps the corrected lines.
 
 ### 2026-12-03
 
