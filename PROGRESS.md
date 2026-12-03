@@ -5,6 +5,7 @@
 - [x] Project initialized with 3B integration
 - [x] GitHub profile README elegance overhaul
 - [x] AWS Certified AI Practitioner exam passed (2026-07-24; credential pending)
+- [x] Film-strip profile redesign (2026-12-03)
 
 ## Session Log
 
@@ -13,6 +14,15 @@
 - Redesigned the profile around public projects and engineering notes.
 - Checked the learning goals, credentials, and contribution records against their sources.
 - Replaced the broken activity card with public GitHub contribution counts.
+- Rebuilt the page as a strip of film. The header is an animated motion study:
+  a walking figure goes from solid exposures to joints and lines to a detection
+  frame, above a scale from film school to AI.
+- Drew three film-frame cards for B3, Crucio, and Codex HUD, and restyled the
+  contribution card and the contribution snake to match.
+- Brought the introduction up to date with current work and removed
+  earlier-role content.
+- Marked the three synced spans with `sync-profile` comments, so section
+  headings no longer anchor the sync.
 
 ### 2026-07-24
 

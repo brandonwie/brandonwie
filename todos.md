@@ -10,6 +10,8 @@
 
 ## Completed
 
+- [x] Rebuild the profile as a strip of film and bring it up to date with
+      current work (2026-12-03)
 - [x] Refresh the profile design and repair the public activity card (2026-12-03)
 
 - [x] Record AWS Certified AI Practitioner exam pass; credential link pending

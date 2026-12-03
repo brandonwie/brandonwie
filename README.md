@@ -1,22 +1,34 @@
-# ![Brandon Wie — a sunrise seen from orbit, framed like a film still](./assets/profile-masthead.svg)
+# ![Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026.](./assets/hero.svg)
 
-I’m Seokhyun Wie. I go by Brandon. I studied cinematography before I started writing software in 2019. These days I’m a **full-stack AI engineer at Playtag** in Seoul. Before that, I led backend work at MOBA on Arch Calendar, where we synced more than **8 million events** for **8,000+ users** across Google and Apple Calendar.
+I’m Seokhyun Wie. I go by Brandon. I studied cinematography, and in 2019 I started writing software. Today I’m a **full-stack AI engineer at [Playtag](https://www.playtag.ai)** in Seoul.
 
 [Engineering notes](https://brandonwie.dev) · [About me](https://brandonwie.dev/about) · [LinkedIn](https://www.linkedin.com/in/brandonwie/)
 
-## Things I’ve built
+## Now showing
 
-| Project | What you can do with it |
-| --- | --- |
-| [B3 system map](https://brandonwie.dev/system/b3) | Explore how I organize the notes, decisions, and rules my coding agents use across sessions. |
-| [Codex HUD](https://github.com/brandonwie/codex-hud) | Inspect a Codex workspace from the terminal. I also maintain a patch that puts a compact status line beneath the prompt. |
-| [dayjs-util](https://github.com/brandonwie/dayjs-util) | Keep a birthday on the same date across time zones while a meeting still moves to the right local time. A TypeScript library for calendar apps. |
+I work on [mono_xyz](https://monoxyz.ai), AI video analytics for human behavior, across product, backend, and infrastructure. Film school taught me to pay attention to how a person moves through a frame. Now I build the product around models that pay the same attention.
 
-**From my notebook** · Two calendar records can look identical after a sync and still need opposite fixes. I wrote down how to tell them apart. [Stale vs Orphan Records in Calendar Sync](https://brandonwie.dev/posts/stale-vs-orphan-blocks)
+## Selected work
 
-## 🌐 Open Source
+<p>
+  <a href="https://brandonwie.dev/system/b3"><img src="./assets/frame-b3.svg" width="32%" alt="B3. A film frame holding a field of linked nodes, with one path through them lit."></a>
+  <a href="https://crucio.brandonwie.dev/pipeline"><img src="./assets/frame-crucio.svg" width="32%" alt="Crucio. A film frame holding a pipeline diagram: stages in a row that feed a retriever and its stores."></a>
+  <a href="https://github.com/brandonwie/codex-hud"><img src="./assets/frame-codex-hud.svg" width="32%" alt="Codex HUD. A film frame holding a terminal window with a one-line status footer."></a>
+</p>
 
-I use these tools in my own work. A filename once fooled a Git status parser into treating the working tree as clean and dropping the entries that followed it. [Read the RTK fix](https://github.com/rtk-ai/rtk/pull/5140).
+**[B3](https://brandonwie.dev/system/b3)** · My knowledge system for coding agents. It keeps rules, skills, decisions, and memory in sync across the agents I work with every day. The link opens a public map of how it fits together.
+
+**[Crucio](https://crucio.brandonwie.dev/pipeline)** · A working AI app for knowledge pipelines. Its pipeline view follows a note through PII scanning, guardrails, classification, and hybrid retrieval, with the tracing stack that watches each step.
+
+**[Codex HUD](https://github.com/brandonwie/codex-hud)** · A one-line status footer for Codex CLI sessions. It shows the model, effort, git state, context budget, and usage pace without leaving the prompt.
+
+**From my notebook** · Two sessions committed to one repository at the same moment. The loud failure was the easy one. The quiet one handed my staged files to the other session’s commit. [The pre-commit hook race that put my files in someone else’s commit](https://brandonwie.dev/posts/git-pre-commit-parallel-session-head-race)
+
+## Credits
+
+My name is in the credits of a few tools I use every day. A filename once fooled a Git status parser into treating the working tree as clean and dropping the entries that followed it. [Read the RTK fix](https://github.com/rtk-ai/rtk/pull/5140).
+
+<!-- sync-profile:oss:start -->
 
 <details>
 <summary>Merged pull requests and selected issue reports</summary>
@@ -43,46 +55,52 @@ I use these tools in my own work. A filename once fooled a Git status parser int
 | [microsoft/vscode](https://github.com/microsoft/vscode) | [#166927](https://github.com/microsoft/vscode/issues/166927) | Inlay hints caused inconsistent horizontal cursor movement (closed as duplicate) |
 | [microsoft/vscode](https://github.com/microsoft/vscode) | [#140195](https://github.com/microsoft/vscode/issues/140195) | InlayHints blocking cursor vertical movement (resolved) |
 | [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) | [#202](https://github.com/jarrodwatts/claude-hud/issues/202) | 0-byte lock causes permanent busy state (resolved) |
-| [sfsam/Itsycal](https://github.com/sfsam/Itsycal) | [#164](https://github.com/sfsam/Itsycal/issues/164) | Calendar not appearing in Privacy preferences (resolved) |
+| [sfsam/Itsycal](https://github.com/sfsam/Itsycal) | [#164](https://github.com/sfsam/Itsycal/issues/164) | App missing from the macOS Privacy permission list (resolved) |
 | [westerlind/alfred-raindrop-search](https://github.com/westerlind/alfred-raindrop-search) | [#30](https://github.com/westerlind/alfred-raindrop-search/issues/30) | Permission 403 on prompted guide (resolved) |
 | [iamport/iamport-manual](https://github.com/iamport/iamport-manual) | [#58](https://github.com/iamport/iamport-manual/issues/58) | Mobile auth birth value error |
 
 </details>
 
----
+<!-- sync-profile:oss:end -->
 
-## 🥅 Goals for 2026
+## In development
 
-**Academic** — I’m studying AI at Korea National Open University. My next application target is Georgia Tech’s [online MS in Computer Science](https://omscs.gatech.edu/) for Fall 2027. My study plan includes probability, networking, discrete math, and TOEFL preparation.
+<!-- sync-profile:goals:start -->
+
+**Academic** — I’m studying for a Bachelor of Engineering in Artificial Intelligence at Korea National Open University. My next application target is Georgia Tech’s [online MS in Computer Science](https://omscs.gatech.edu/) for Fall 2027. My study plan includes probability, networking, discrete math, and TOEFL preparation.
 
 **Certifications** — AWS Solutions Architect Associate is on hold. I plan to take Developer Associate after it. Claude Certified Architect (Foundations) is a future goal.
 
 **Cloud** — I earned 16 skill badges across 17 completed courses in Google Cloud Study Jam.
 
+<!-- sync-profile:goals:end -->
+
 **Professional** — Ship AI features (RAG, semantic search)
 
----
+## Training
 
-## 📜 Certifications
+<!-- sync-profile:certifications:start -->
 
 <details>
 <summary>Credentials from Georgia Tech, AWS, and Coursera</summary>
 
-- ![edX](https://img.shields.io/badge/edX-%2302262B.svg?style=flat-square&logo=edX&logoColor=white) **Data Structures & Algorithms Professional Certificate** — Georgia Tech (Jul 2026, 4 courses)
-- ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=flat-square&logo=amazon-aws&logoColor=white) **AWS Certified AI Practitioner** (issued Aug 2026)
-- ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=flat-square&logo=amazon-aws&logoColor=white) **AWS Certified Cloud Practitioner** (Sep 2025)
-- ![Coursera](https://img.shields.io/badge/Coursera-%230056D2.svg?style=flat-square&logo=Coursera&logoColor=white) **Introductory C Programming Specialization** — Duke University (Dec 2024)
-- ![Coursera](https://img.shields.io/badge/Coursera-%230056D2.svg?style=flat-square&logo=Coursera&logoColor=white) **Nand to Tetris Part I & II** — Hebrew University of Jerusalem (Jan–Feb 2021)
-- ![Coursera](https://img.shields.io/badge/Coursera-%230056D2.svg?style=flat-square&logo=Coursera&logoColor=white) **Machine Learning** — Stanford University, Andrew Ng (Dec 2020)
-- ![Coursera](https://img.shields.io/badge/Coursera-%230056D2.svg?style=flat-square&logo=Coursera&logoColor=white) **Object-Oriented Programming in Java Specialization** — Duke University (Nov 2020)
+- **Data Structures & Algorithms Professional Certificate** — Georgia Tech on edX (Jul 2026, 4 courses)
+- **AWS Certified AI Practitioner** (issued Aug 2026)
+- **AWS Certified Cloud Practitioner** (Sep 2025)
+- **Introductory C Programming Specialization** — Duke University on Coursera (Dec 2024)
+- **Nand to Tetris Part I & II** — Hebrew University of Jerusalem on Coursera (Jan–Feb 2021)
+- **Machine Learning** — Stanford University on Coursera, Andrew Ng (Dec 2020)
+- **Object-Oriented Programming in Java Specialization** — Duke University on Coursera (Nov 2020)
 
 </details>
 
----
+<!-- sync-profile:certifications:end -->
 
-## GitHub activity
+## Dailies
 
-![Merged pull requests and issues I opened in other owners’ public repositories](./profile/stats.svg)
+Dailies are the raw footage a crew watches at the end of each shooting day. These are mine.
+
+![Merged pull requests and issues I opened in other owners’ public repositories, shown on a strip of film](./profile/stats.svg)
 
 <details>
 <summary>Watch the contribution snake</summary>
@@ -97,3 +115,5 @@ I use these tools in my own work. A filename once fooled a Git status parser int
 </p>
 
 </details>
+
+<p align="center"><sub>Shot on location in Seoul.</sub></p>
