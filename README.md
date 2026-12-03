@@ -1,4 +1,4 @@
-# <picture><source media="(max-width: 640px)" srcset="./assets/hero-phone.svg"><img alt="Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026." src="./assets/hero.svg"></picture>
+# <picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/hero-phone.svg"><img alt="Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026." src="./assets/hero.svg"></picture>
 
 I’m Seokhyun Wie. I go by Brandon. I studied cinematography, and in 2019 I started writing software. Today I’m a **full-stack AI engineer at [Playtag](https://www.playtag.ai)** in Seoul.
 
@@ -98,9 +98,9 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 ## Dailies
 
-Dailies are the raw footage a crew watches at the end of each shooting day. These are mine: a daily count of my merged pull requests and of the issues I opened in other owners’ public repositories.
+Dailies are the raw footage a crew watches at the end of each shooting day. These are mine: a running total, refreshed each day, of my merged pull requests and of the issues I opened in other owners’ public repositories.
 
-![Two counts on a strip of film: my merged pull requests, and the issues I opened in other owners’ public repositories](./profile/stats.svg)
+<picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./profile/stats-phone.svg"><img alt="Two counts on a strip of film: my merged pull requests, and the issues I opened in other owners’ public repositories" src="./profile/stats.svg"></picture>
 
 <details>
 <summary>Watch the contribution snake</summary>
