@@ -15,13 +15,24 @@
   they confirmed.
 - Corrected the Codex HUD line: the footer is an experimental mode, so the line
   now says what every mode does. Rewrote the professional goal from its source.
-- Added a phone cut of the header. Screens up to 640 px wide get a poster with
-  a readable year scale; wider screens keep the wide strip.
+- Added a phone cut of the header: a poster with a readable year scale for
+  narrow screens.
 - Set the contribution card in the header's typeface and gave it the header's
   film geometry. A dependency-free script fills the card in the workflow.
 - Stated the card's scope in the text above it, tidied two alt texts, and
   centered the three frames.
 - Corrected the AI Practitioner milestone: the credential is issued.
+- Ran a second independent review and applied the findings it confirmed.
+- Added a phone cut of the contribution card. The card script now writes both
+  cards and stops with an error when a count does not fit.
+- Changed the rule that picks the phone cuts. It follows the width of the
+  README column, so a tablet whose sidebar makes the column narrow gets the
+  phone cuts too.
+- Corrected four synced lines against their evidence: one pull request
+  summary, the name and schools of one certificate, the order of the Training
+  list, and the name of the second AWS exam.
+- Ran the commit hooks over the whole repository. They removed one blank line
+  from the end of two generator files; the generated images did not change.
 
 ### 2026-12-03
 

@@ -9,13 +9,10 @@
 - [ ] Update the account bio beside the README: it still describes earlier
       work. The `gh` token needs the `user` scope
       (`gh auth refresh -h github.com -s user`).
-- [ ] Land the two B3 commits that match the project instructions and the
-      contribution sources to this page (B3 branch `chore/session-329c02dc`).
-- [ ] Put the public wording of each Credits row into its B3 source, so the
-      next profile sync keeps it. The source also lists one closed issue as
-      open.
-- [ ] In the profile sync skill, name the second AWS exam in full and settle
-      which issuers the Training summary names.
+- [ ] Land the held B3 commits (branch `chore/session-329c02dc`). They match
+      the project instructions, the profile sync skill and the contribution
+      sources to this page. Until they land, a profile sync could undo the
+      corrected lines.
 - [ ] Bring the About page on brandonwie.dev in line with this page.
 - [ ] Remove the duplicate website link from the account's social links.
 - [ ] Decide whether the card workflow may also write the two counts into the
@@ -23,6 +20,9 @@
 
 ## Completed
 
+- [x] Apply the confirmed findings of the second page review: phone cut of
+      the contribution card, phone cuts for narrow README columns, corrected
+      lines (2026-12-04)
 - [x] Apply the confirmed findings of the page review: phone cut of the
       header, card typeface, corrected lines (2026-12-04)
 - [x] Rebuild the profile as a strip of film and bring it up to date with
