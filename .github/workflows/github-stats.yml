@@ -42,12 +42,14 @@ jobs:
           # issue report, so the count leaves those out.
           issues=$(search_count "$scope is:issue -repo:type-challenges/type-challenges")
           node tools/art/fill-card.mjs "$merged" "$issues" "$RUNNER_TEMP/card"
+          # The alt text of the card in the README holds the same two counts.
+          node tools/art/fill-alt.mjs "$merged" "$issues" README.md
           mv "$RUNNER_TEMP"/card/*.svg profile/
 
       - name: Commit and push
         shell: bash
         run: |
-          git add profile/*.svg
+          git add profile/*.svg README.md
           if git diff --cached --quiet; then
             exit 0
           fi
