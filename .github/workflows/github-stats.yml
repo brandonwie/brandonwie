@@ -39,17 +39,17 @@ jobs:
           scope='author:brandonwie is:public -user:brandonwie'
           merged=$(search_count "$scope is:pr is:merged")
           issues=$(search_count "$scope is:issue")
-          node tools/art/fill-card.mjs "$merged" "$issues" > "$RUNNER_TEMP/stats.svg"
-          mv "$RUNNER_TEMP/stats.svg" profile/stats.svg
+          node tools/art/fill-card.mjs "$merged" "$issues" "$RUNNER_TEMP/card"
+          mv "$RUNNER_TEMP"/card/*.svg profile/
 
       - name: Commit and push
         shell: bash
         run: |
-          if git diff --quiet -- profile/stats.svg; then
+          git add profile/*.svg
+          if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg
           git commit -m "ci: update public contribution card"
           git push
