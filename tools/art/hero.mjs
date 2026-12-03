@@ -1,11 +1,28 @@
 import { C, MONO, grainPattern, mix, n1, pose, silhouette, skeleton, smooth, sprockets, textPath } from './lib.mjs';
 
-export function hero() {
-  const W = 1280, H = 560, top = 50, bot = 510;
-  const name = textPath('InstrumentSerif-Regular.ttf', 'Brandon Wie', 140, -4);
-  const tag = textPath('InstrumentSerif-Italic.ttf', 'From moving pictures to machines that understand them.', 39, 3);
-  const gy = 436, h = 168, stride = 0.86 * h;
-  const x0 = 70, x1 = 1192, dx = 20.4;
+const WIDE = Object.freeze({
+  W: 1280, H: 560, top: 50, bot: 510, gy: 436, x0: 70, x1: 1192, dx: 20.4,
+  name: { size: 140, x: 60, y: 196 },
+  tag: { lines: ['From moving pictures to machines that understand them.'], size: 39, x: 66, y: 250, lead: 0 },
+  edge: { size: 12, x: 64 },
+  label: { size: 15, lead: 0 },
+  marks: [[0.0, '2004', ['FILM SCHOOL']], [0.27, '2019', ['FIRST CODE']], [0.5, '2021', ['FRONTEND']], [0.72, '2024', ['BACKEND + INFRA']], [0.955, '2026', ['AI']]],
+});
+
+const PHONE = Object.freeze({
+  W: 640, H: 680, top: 50, bot: 630, gy: 508, x0: 58, x1: 530.5, dx: 20.54,
+  name: { size: 128, x: 44, y: 182 },
+  tag: { lines: ['From moving pictures', 'to machines that understand them.'], size: 37, x: 48, y: 234, lead: 44 },
+  edge: { size: 12, x: 44 },
+  label: { size: 19, lead: 24 },
+  marks: [[0.0, '2004', ['FILM', 'SCHOOL']], [0.25, '2019', ['FIRST', 'CODE']], [0.47, '2021', ['FRONTEND']], [0.73, '2024', ['BACKEND', '+ INFRA']], [0.955, '2026', ['AI']]],
+});
+
+function strip(L) {
+  const { W, H, top, bot, gy, x0, x1, dx } = L;
+  const name = textPath('InstrumentSerif-Regular.ttf', 'Brandon Wie', L.name.size, -4);
+  const tag = L.tag.lines.map((line) => textPath('InstrumentSerif-Italic.ttf', line, L.tag.size, 3));
+  const h = 168, stride = 0.86 * h;
   const N = Math.floor((x1 - x0) / dx) + 1;
   const p0 = 0.24 - (((N - 1) * dx) / stride) % 1;
   const T = 15;
@@ -42,15 +59,18 @@ export function hero() {
   css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}.scan{opacity:0}}';
 
   const sp = sprockets(W, [16, H - 33]);
-  const marks = [[0.0, '2004', 'FILM SCHOOL'], [0.27, '2019', 'FIRST CODE'], [0.5, '2021', 'FRONTEND'], [0.72, '2024', 'BACKEND + INFRA'], [0.955, '2026', 'AI']];
   let ruler = '';
   for (let i = 0; i * 21 < x1 - x0 + 40; i++) if (i % 2 === 0) ruler += '<rect x="' + n1(x0 - 20 + i * 21) + '" y="' + (gy + 16) + '" width="21" height="4"/>';
   let labels = '';
-  for (const [t, year, what] of marks) {
+  for (const [t, year, what] of L.marks) {
     const x = x0 - 20 + t * (x1 - x0 + 20);
     const end = t > 0.9;
+    const at = '<text x="' + n1(end ? x + 62 : x) + '" y="';
+    const anchor = end ? ' text-anchor="end"' : '';
     labels += '<path d="M' + n1(end ? x + 62 : x) + ' ' + (gy + 10) + 'v16" stroke="' + C.gold + '" stroke-width="1.5" opacity=".8"/>';
-    labels += '<text x="' + n1(end ? x + 62 : x) + '" y="' + (gy + 48) + '"' + (end ? ' text-anchor="end"' : '') + '><tspan fill="' + C.gold + '">' + year + '</tspan><tspan fill="' + C.muted + '" dx="9">' + what + '</tspan></text>';
+    labels += L.label.lead
+      ? at + (gy + 52) + '"' + anchor + ' fill="' + C.gold + '">' + year + '</text>' + what.map((line, k) => at + (gy + 52 + L.label.lead * (k + 1)) + '"' + anchor + ' fill="' + C.muted + '">' + line + '</text>').join('')
+      : at + (gy + 48) + '"' + anchor + '><tspan fill="' + C.gold + '">' + year + '</tspan><tspan fill="' + C.muted + '" dx="9">' + what[0] + '</tspan></text>';
   }
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="t d">'
@@ -72,14 +92,14 @@ export function hero() {
     + '<rect y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#plate)"/>'
     + '<rect y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#warm)"/>'
     + '<rect y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#cool)"/>'
-    + '<g font-family="' + MONO + '" font-size="12" letter-spacing="3" fill="' + C.gold + '" opacity=".62">'
-    + '<text x="64" y="46">B. WIE · SAFETY FILM</text><text x="' + (W - 64) + '" y="46" text-anchor="end">SEOUL ▸ 01</text>'
-    + '<text x="64" y="' + (H - 39) + '">▸ 1A</text><text x="' + (W / 2) + '" y="' + (H - 39) + '" text-anchor="middle">▸ 2A</text><text x="' + (W - 64) + '" y="' + (H - 39) + '" text-anchor="end">▸ 3A</text></g>'
-    + '<path fill="' + C.cream + '" transform="translate(60 196)" d="' + name.d + '"/>'
-    + '<path fill="' + C.gold + '" opacity=".92" transform="translate(66 250)" d="' + tag.d + '"/>'
+    + '<g font-family="' + MONO + '" font-size="' + L.edge.size + '" letter-spacing="3" fill="' + C.gold + '" opacity=".62">'
+    + '<text x="' + L.edge.x + '" y="46">B. WIE · SAFETY FILM</text><text x="' + (W - L.edge.x) + '" y="46" text-anchor="end">SEOUL ▸ 01</text>'
+    + '<text x="' + L.edge.x + '" y="' + (H - 39) + '">▸ 1A</text><text x="' + (W / 2) + '" y="' + (H - 39) + '" text-anchor="middle">▸ 2A</text><text x="' + (W - L.edge.x) + '" y="' + (H - 39) + '" text-anchor="end">▸ 3A</text></g>'
+    + '<path fill="' + C.cream + '" transform="translate(' + L.name.x + ' ' + L.name.y + ')" d="' + name.d + '"/>'
+    + tag.map((line, k) => '<path fill="' + C.gold + '" opacity=".92" transform="translate(' + L.tag.x + ' ' + (L.tag.y + k * L.tag.lead) + ')" d="' + line.d + '"/>').join('')
     + '<path d="M' + (x0 - 20) + ' ' + (gy + 13) + 'H' + (x1 + 44) + '" stroke="' + C.faint + '" stroke-width="1" opacity=".55"/>'
     + '<g fill="' + C.faint + '" opacity=".5">' + ruler + '</g>'
-    + '<g font-family="' + MONO + '" font-size="15" letter-spacing="1.5">' + labels + '</g>'
+    + '<g font-family="' + MONO + '" font-size="' + L.label.size + '" letter-spacing="1.5">' + labels + '</g>'
     + sil + skel
     + '<g class="det"><path d="' + box + '" fill="none" stroke="' + C.gold + '" stroke-width="2"/>'
     + '<text x="' + bx[2] + '" y="' + (bx[1] - 9) + '" text-anchor="end" font-family="' + MONO + '" font-size="12" letter-spacing="1.5" fill="' + C.gold + '">ID 01 · WALK</text></g>'
@@ -92,3 +112,5 @@ export function hero() {
     + '</svg>\n';
 }
 
+export const hero = () => strip(WIDE);
+export const heroPhone = () => strip(PHONE);

@@ -1,4 +1,4 @@
-# ![Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026.](./assets/hero.svg)
+# <picture><source media="(max-width: 640px)" srcset="./assets/hero-phone.svg"><img alt="Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026." src="./assets/hero.svg"></picture>
 
 I’m Seokhyun Wie. I go by Brandon. I studied cinematography, and in 2019 I started writing software. Today I’m a **full-stack AI engineer at [Playtag](https://www.playtag.ai)** in Seoul.
 
