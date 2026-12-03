@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { cardKit } from './card.mjs';
 import { b3, crucio, hud } from './frames.mjs';
 import { hero, heroPhone } from './hero.mjs';
 
@@ -13,11 +14,12 @@ const builders = {
   'frame-b3.svg': b3,
   'frame-crucio.svg': crucio,
   'frame-codex-hud.svg': hud,
+  'card-kit.json': () => JSON.stringify(cardKit()) + '\n',
 };
 const only = process.argv.slice(3);
 for (const [file, build] of Object.entries(builders)) {
   if (only.length && !only.includes(file)) continue;
-  const svg = build();
-  writeFileSync(join(OUT, file), svg);
-  console.log(file, svg.length);
+  const text = build();
+  writeFileSync(join(OUT, file), text);
+  console.log(file, text.length);
 }
