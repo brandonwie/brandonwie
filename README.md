@@ -20,7 +20,7 @@ I work on [mono_xyz](https://monoxyz.ai), AI video analytics for human behavior,
 
 **[Crucio](https://crucio.brandonwie.dev/pipeline)** · A working AI app for knowledge pipelines. Its pipeline view follows a note through PII scanning, guardrails, classification, and hybrid retrieval, with the tracing stack that watches each step.
 
-**[Codex HUD](https://github.com/brandonwie/codex-hud)** · A one-line status footer for Codex CLI sessions. It shows the model, effort, git state, context budget, and usage pace without leaving the prompt.
+**[Codex HUD](https://github.com/brandonwie/codex-hud)** · A workspace HUD for the OpenAI Codex CLI. It prints one compact status line: the model, reasoning effort, Git state, context use, and usage pace.
 
 **From my notebook** · Two sessions committed to one repository at the same moment. The loud failure was the easy one. The quiet one handed my staged files to the other session’s commit. [The pre-commit hook race that put my files in someone else’s commit](https://brandonwie.dev/posts/git-pre-commit-parallel-session-head-race)
 
@@ -75,7 +75,7 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 <!-- sync-profile:goals:end -->
 
-**Professional** — Ship AI features (RAG, semantic search)
+**Professional** — I want to grow in MLOps and AI engineering. I plan to use my backend and DevOps experience to build and operate AI systems.
 
 ## Training
 
