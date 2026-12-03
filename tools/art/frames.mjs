@@ -114,4 +114,3 @@ export function hud() {
   }
   return frame('c', '▸ 03', 'Codex HUD', 'A terminal window. A prompt waits with a blinking cursor above a one-line status footer with a context meter.', art, css);
 }
-

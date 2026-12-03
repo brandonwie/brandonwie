@@ -164,4 +164,3 @@ export function grainPattern(id, seed) {
 }
 
 export const MONO = "ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace";
-
