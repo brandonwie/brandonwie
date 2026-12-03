@@ -10,7 +10,7 @@ I work on [mono_xyz](https://monoxyz.ai), AI video analytics for human behavior,
 
 ## Selected work
 
-<p>
+<p align="center">
   <a href="https://brandonwie.dev/system/b3"><img src="./assets/frame-b3.svg" width="32%" alt="B3. A film frame holding a field of linked nodes, with one path through them lit."></a>
   <a href="https://crucio.brandonwie.dev/pipeline"><img src="./assets/frame-crucio.svg" width="32%" alt="Crucio. A film frame holding a pipeline diagram: stages in a row that feed a retriever and its stores."></a>
   <a href="https://github.com/brandonwie/codex-hud"><img src="./assets/frame-codex-hud.svg" width="32%" alt="Codex HUD. A film frame holding a terminal window with a one-line status footer."></a>
@@ -98,9 +98,9 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 ## Dailies
 
-Dailies are the raw footage a crew watches at the end of each shooting day. These are mine.
+Dailies are the raw footage a crew watches at the end of each shooting day. These are mine: a daily count of my merged pull requests and of the issues I opened in other owners’ public repositories.
 
-![Merged pull requests and issues I opened in other owners’ public repositories, shown on a strip of film](./profile/stats.svg)
+![Two counts on a strip of film: my merged pull requests, and the issues I opened in other owners’ public repositories](./profile/stats.svg)
 
 <details>
 <summary>Watch the contribution snake</summary>
@@ -110,7 +110,7 @@ Dailies are the raw footage a crew watches at the end of each shooting day. Thes
  <picture>
    <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake-dark.svg" />
    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
-   <img alt="github contribution snake animation" src="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
+   <img alt="Animation of a snake eating the squares of my GitHub contribution graph" src="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
  </picture>
 </p>
 
