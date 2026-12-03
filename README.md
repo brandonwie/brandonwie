@@ -55,7 +55,6 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 | [microsoft/vscode](https://github.com/microsoft/vscode) | [#166927](https://github.com/microsoft/vscode/issues/166927) | Inlay hints caused inconsistent horizontal cursor movement (closed as duplicate) |
 | [microsoft/vscode](https://github.com/microsoft/vscode) | [#140195](https://github.com/microsoft/vscode/issues/140195) | InlayHints blocking cursor vertical movement (resolved) |
 | [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) | [#202](https://github.com/jarrodwatts/claude-hud/issues/202) | 0-byte lock causes permanent busy state (resolved) |
-| [sfsam/Itsycal](https://github.com/sfsam/Itsycal) | [#164](https://github.com/sfsam/Itsycal/issues/164) | App missing from the macOS Privacy permission list (resolved) |
 | [westerlind/alfred-raindrop-search](https://github.com/westerlind/alfred-raindrop-search) | [#30](https://github.com/westerlind/alfred-raindrop-search/issues/30) | Permission 403 on prompted guide (resolved) |
 | [iamport/iamport-manual](https://github.com/iamport/iamport-manual) | [#58](https://github.com/iamport/iamport-manual/issues/58) | Mobile auth birth value error |
 
