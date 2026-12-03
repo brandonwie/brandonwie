@@ -6,7 +6,11 @@
 
 ## Backlog
 
-(none yet)
+- [ ] Update the account bio beside the README: it still describes earlier
+      work. The `gh` token needs the `user` scope
+      (`gh auth refresh -h github.com -s user`).
+- [ ] Land the two B3 commits that match the project instructions and the
+      contribution sources to this page (B3 branch `chore/session-329c02dc`).
 
 ## Completed
 
