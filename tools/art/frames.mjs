@@ -1,116 +1,115 @@
-import { C, MONO, grainPattern, n1, sprockets, textPath } from './lib.mjs';
+import { MONO, grainPattern, lettering, motion, random } from './lib.mjs';
 
-function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** One 4:3 film frame: sprocket rows, edge code, a title set in the display face, and the art drawn by the caller. */
-function frame(id, code, title, desc, art, css) {
-  const W = 416, H = 312, top = 34, bot = 278;
-  const sp = sprockets(W, [10, H - 23], { w: 20, h: 13, pitch: 37, r: 3 });
-  const tp = textPath('InstrumentSerif-Regular.ttf', title, 52, -1);
-  const motion = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + id + 't ' + id + 'd">'
-    + '<title id="' + id + 't">' + title + '</title><desc id="' + id + 'd">' + desc + '</desc>'
-    + '<defs>'
-    + '<linearGradient id="' + id + 'p" x2="1" y2="1"><stop stop-color="' + C.inkWarm + '"/><stop offset=".55" stop-color="' + C.ink + '"/><stop offset="1" stop-color="' + C.inkCool + '"/></linearGradient>'
-    + '<radialGradient id="' + id + 'v" cx=".5" cy=".45" r=".8"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".55"/></radialGradient>'
-    + grainPattern(id + 'g', id.charCodeAt(0) + 3)
-    + '<mask id="' + id + 'm"><rect width="' + W + '" height="' + H + '" rx="7" fill="#fff"/><g fill="#000">' + sp.holes + '</g></mask>'
-    + '<style>' + css + motion + '</style>'
-    + '</defs>'
-    + '<g mask="url(#' + id + 'm)">'
-    + '<rect width="' + W + '" height="' + H + '" fill="' + C.base + '"/>'
-    + '<rect y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#' + id + 'p)"/>'
-    + art
-    + '<rect y="' + top + '" width="' + W + '" height="' + (bot - top) + '" fill="url(#' + id + 'v)"/>'
-    + '<path fill="' + C.cream + '" transform="translate(22 258)" d="' + tp.d + '"/>'
-    + '<rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'g)"/>'
-    + '<text x="' + (W - 22) + '" y="258" text-anchor="end" font-family="' + MONO + '" font-size="12" letter-spacing="2.5" fill="' + C.gold + '" opacity=".75">' + code + '</text>'
-    + '<path d="M0 ' + top + '.5H' + W + 'M0 ' + (bot - 0.5) + 'H' + W + '" stroke="#000" stroke-opacity=".6"/>'
-    + '</g>'
-    + '<g fill="none" stroke="' + C.faint + '" stroke-opacity=".35">' + sp.lips + '<rect x=".5" y=".5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="7"/></g>'
-    + '</svg>\n';
+// A shared night sky for the project links. Keep the title and illustration
+// side by side so two projects fit comfortably across a narrow column.
+function poster({ title, label, desc, sky, glow, accent, drawing, css }) {
+  const rand = random(34 + title.length);
+  let stars = '';
+  for (let i = 0; i < 82; i++) {
+    stars += `M${Math.round(rand() * 560)} ${Math.round(rand() * 190)}h.1`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="190" viewBox="0 0 560 190" role="img" aria-labelledby="name scene">
+  <title id="name">${title}</title>
+  <desc id="scene">${desc}</desc>
+  <defs>
+    <clipPath id="frame"><rect width="560" height="190" rx="18"/></clipPath>
+    <radialGradient id="sky" cx=".86" cy=".15" r=".81">
+      <stop stop-color="${glow}"/><stop offset=".65" stop-color="${sky}"/><stop offset="1" stop-color="#14172f"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#101329" stop-opacity=".66"/><stop offset=".7" stop-color="#101329" stop-opacity="0"/>
+    </linearGradient>
+    ${grainPattern('grain', 193)}
+    <style>${css}
+      ${motion}
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="560" height="190" fill="url(#sky)"/>
+    <path d="${stars}" stroke="#ffeadb" stroke-width="1.7" stroke-linecap="round" opacity=".6"/>
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">${drawing}</g>
+    <rect width="560" height="190" fill="url(#fade)"/>
+    <rect width="560" height="190" fill="url(#grain)" opacity=".44"/>
+    <text x="33" y="57" font-family="${MONO}" fill="${accent}" font-size="22" letter-spacing="2.5">${label}</text>
+    ${lettering(title, 76, 30, 143).path}
+    <path d="M514 167l22-22m-19 0h19v19" fill="none" stroke="${accent}" stroke-width="3.5"/>
+  </g>
+</svg>\n`;
 }
 
 export function b3() {
-  const rand = rng(20261203);
-  const counts = [8, 12, 10, 13, 9, 11];
-  const layers = counts.map((c, k) => Array.from({ length: c }, (_, i) => {
-    const x = 30 + ((i + 0.5) / c) * 356 + (rand() - 0.5) * 20;
-    return [x, 58 + k * 27 + (rand() - 0.5) * 9];
-  }));
-  const near = (pt, row, n) => row.map((q, j) => [Math.abs(q[0] - pt[0]), j]).sort((a, b) => a[0] - b[0]).slice(0, n).map((e) => e[1]);
-  let edges = '';
-  for (let k = 0; k < layers.length - 1; k++) for (const pt of layers[k]) for (const j of near(pt, layers[k + 1], rand() < 0.45 ? 2 : 1)) {
-    const q = layers[k + 1][j];
-    edges += 'M' + n1(pt[0]) + ' ' + n1(pt[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]);
-  }
-  const chain = [layers[0][5]];
-  for (let k = 1; k < layers.length; k++) {
-    const options = near(chain[k - 1], layers[k], 3);
-    chain.push(layers[k][options[k % 2 === 0 ? 0 : options.length - 1]]);
-  }
-  const chainD = chain.map((pt, i) => (i ? 'L' : 'M') + n1(pt[0]) + ' ' + n1(pt[1])).join('');
-  const dots = layers.flat().map((pt) => 'M' + n1(pt[0]) + ' ' + n1(pt[1]) + 'h0').join('');
-  const accents = [layers[1][2], layers[3][10], layers[4][1], layers[2][8]].map((pt) => 'M' + n1(pt[0]) + ' ' + n1(pt[1]) + 'h0').join('');
-  const art = '<path d="' + edges + '" fill="none" stroke="' + C.faint + '" stroke-width=".8" opacity=".5"/>'
-    + '<path d="' + dots + '" fill="none" stroke="' + C.cream + '" stroke-width="3.6" stroke-linecap="round" opacity=".75"/>'
-    + '<path d="' + accents + '" fill="none" stroke="' + C.foam + '" stroke-width="6.5" stroke-linecap="round"/>'
-    + '<path d="' + chainD + '" fill="none" stroke="' + C.gold + '" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>'
-    + '<path class="pulse" pathLength="100" d="' + chainD + '" fill="none" stroke="' + C.gold + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 84"/>'
-    + chain.map((pt) => '<circle cx="' + n1(pt[0]) + '" cy="' + n1(pt[1]) + '" r="4.2" fill="' + C.ink + '" stroke="' + C.gold + '" stroke-width="1.8"/>').join('');
-  const css = '@keyframes pulse{from{stroke-dashoffset:116}to{stroke-dashoffset:16}}.pulse{animation:pulse 5s linear infinite}';
-  return frame('a', '▸ 01', 'B3', 'A field of linked nodes in six layers. One path through them is lit.', art, css);
+  const route = 'M30 125L76 86 148 124 228 54 293 111 365 70 424 90';
+  const nodes = [[76,86],[148,124],[228,54],[293,111],[365,70]];
+  return poster({
+    title: 'B3', label: 'AGENT MEMORY', desc: 'A path through a constellation of connected stars.',
+    sky: '#3c3065', glow: '#895fa0', accent: '#edbaff',
+    drawing: `<g transform="translate(248 24) scale(.76)">
+      <path d="M-6 44L76 86 108 13 148 124 204 170 293 111 315 17 365 70 435 13M14 169L76 86 64-2M108 13L228 54 196 175M228 54L315 17 407 148 365 70M148 124L14 169M108 13L-10 56M293 111L390 144" stroke="#eac8fb" stroke-width="1.6" opacity=".6"/>
+      <path d="${route}" stroke="#ffd688" stroke-width="3"/>
+      <path class="trace" d="${route}" stroke="#fffbe6" stroke-width="5" pathLength="100" stroke-dasharray="12 88"/>
+      ${nodes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#261a47" stroke="#ffd88e" stroke-width="3"/>`).join('')}
+      <path d="M228 27l5 22 22 5-22 5-5 22-5-22-22-5 22-5z" fill="#fff2c5"/>
+      <path d="M14 169h.1M108 13h.1M315 17h.1M407 148h.1M204 170h.1" stroke="#ffe7e6" stroke-width="10"/></g>`,
+    css: '@keyframes travel{to{stroke-dashoffset:-100}}.trace{animation:travel 6s linear infinite}',
+  });
 }
 
 export function crucio() {
-  const box = (x, y, w, col, lit) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="5" fill="' + (lit ? col : C.ink) + '" fill-opacity="' + (lit ? 0.16 : 0.6) + '" stroke="' + col + '" stroke-width="1.4"/>'
-    + '<path d="M' + (x + 9) + ' ' + (y + 10.5) + 'h' + n1(w * 0.42) + 'M' + (x + 9) + ' ' + (y + 17) + 'h' + n1(w * 0.26) + '" stroke="' + col + '" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
-  const xs = [24, 118, 212, 306], w = 70;
-  let art = '', flow = '';
-  for (let i = 0; i < 3; i++) flow += 'M' + (xs[i] + w) + ' 72H' + xs[i + 1];
-  flow += 'M' + (xs[3] + w / 2) + ' 85V112';
-  flow += 'M' + xs[3] + ' 125H' + (xs[2] + w);
-  const fan = [xs[1], xs[2], xs[3]].map((x) => 'M' + (xs[2] + w / 2) + ' 138C' + (xs[2] + w / 2) + ' 156 ' + (x + w / 2) + ' 150 ' + (x + w / 2) + ' 168').join('');
-  const trace = xs.slice(0, 3).map((x) => 'M' + (x + w / 2) + ' 85C' + (x + w / 2) + ' 130 ' + (xs[0] + w / 2) + ' 120 ' + (xs[0] + w / 2) + ' 168').join('');
-  art += '<path class="trace" d="' + trace + '" fill="none" stroke="' + C.rose + '" stroke-width="1.1" stroke-dasharray="2 5" opacity=".6"/>';
-  art += '<path class="flow" d="' + flow + '" fill="none" stroke="' + C.cream + '" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>';
-  art += '<path class="flow" d="' + fan + '" fill="none" stroke="' + C.foam + '" stroke-width="1.3" stroke-dasharray="5 5" opacity=".8"/>';
-  art += xs.map((x, i) => box(x, 59, w, i === 1 ? C.gold : C.cream, i === 1)).join('');
-  art += box(xs[3], 112, w, C.cream) + box(xs[2], 112, w, C.foam, true);
-  art += box(xs[0], 168, w, C.rose) + box(xs[1], 168, w, C.pine) + box(xs[2], 168, w, C.foam) + box(xs[3], 168, w, C.iris);
-  const css = '@keyframes flow{to{stroke-dashoffset:-20}}.flow{animation:flow 1.6s linear infinite}@keyframes trace{to{stroke-dashoffset:-14}}.trace{animation:trace 2.4s linear infinite}';
-  return frame('b', '▸ 02', 'Crucio', 'A pipeline diagram: four stages in a row feed a queue and a retriever, which fans out to three stores while traces flow to a fourth.', art, css);
+  const colors = ['#ff876f','#ffbb71','#ffe9a0','#a4f5d7','#a8caff'];
+  return poster({
+    title: 'Crucio', label: 'HYBRID SEARCH', desc: 'A beam of light splits into five paths through a glass prism.',
+    sky: '#6d3457', glow: '#d86960', accent: '#ffac83',
+    drawing: `<g transform="translate(239 13) scale(.85)">
+      <path d="M195 22l80 126H115z" stroke="#ffe6ce" stroke-width="3" fill="#ffeac1" fill-opacity=".09"/>
+      <path d="M195 22l-15 101 95 25M180 123l-65 25" stroke="#ffdec8" stroke-width="2" opacity=".65"/>
+      <path d="M25 117L156 84l85 11" stroke="#ffefca" stroke-width="4"/>
+      <path d="M195 22l-15 101-65 25z" fill="#ffdfc2" opacity=".18"/>
+      ${colors.map((c, i) => `<path d="M241 95L435 ${28 + i * 30}" stroke="${c}" stroke-width="7"/>`).join('')}
+      <circle class="glint" cx="241" cy="95" r="16" fill="#fffad9" opacity=".35"/>
+      <path d="M241 74l4 17 17 4-17 4-4 17-4-17-17-4 17-4z" fill="#fffce3"/></g>`,
+    css: '@keyframes flare{50%{opacity:.08}}.glint{animation:flare 4s ease-in-out infinite}',
+  });
 }
 
 export function hud() {
-  const x = 26, y = 54, w = 364, h = 148;
-  let art = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="' + C.base + '" fill-opacity=".55" stroke="' + C.faint + '" stroke-opacity=".7" stroke-width="1.2"/>';
-  art += [C.rose, C.gold, C.foam].map((c, i) => '<circle cx="' + (x + 16 + i * 13) + '" cy="' + (y + 14) + '" r="3.4" fill="' + c + '" opacity=".8"/>').join('');
-  const lines = [[150, 0.35], [232, 0.3], [96, 0.25]];
-  art += lines.map(([len, o], i) => '<path d="M' + (x + 18) + ' ' + (y + 40 + i * 15) + 'h' + len + '" stroke="' + C.muted + '" stroke-width="3" stroke-linecap="round" opacity="' + o + '"/>').join('');
-  art += '<path d="M' + (x + 18) + ' ' + (y + 87) + 'l6 5-6 5" fill="none" stroke="' + C.gold + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-  art += '<path d="M' + (x + 36) + ' ' + (y + 92) + 'h118" stroke="' + C.cream + '" stroke-width="3" stroke-linecap="round" opacity=".85"/>';
-  art += '<rect class="blink" x="' + (x + 162) + '" y="' + (y + 84) + '" width="8" height="16" rx="1.5" fill="' + C.cream + '"/>';
-  const sy = y + h - 30;
-  art += '<path d="M' + x + ' ' + sy + 'h' + w + '" stroke="' + C.faint + '" stroke-opacity=".5"/>';
-  art += '<circle cx="' + (x + 20) + '" cy="' + (sy + 15) + '" r="4" fill="' + C.gold + '"/>';
-  art += '<path d="M' + (x + 32) + ' ' + (sy + 15) + 'h44" stroke="' + C.gold + '" stroke-width="4" stroke-linecap="round"/>';
-  art += '<path d="M' + (x + 92) + ' ' + (sy + 15) + 'h30" stroke="' + C.iris + '" stroke-width="4" stroke-linecap="round"/>';
-  art += '<path d="M' + (x + 138) + ' ' + (sy + 15) + 'h52" stroke="' + C.foam + '" stroke-width="4" stroke-linecap="round"/>';
-  let css = '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.blink{animation:blink 1.2s linear infinite}';
-  for (let i = 0; i < 12; i++) {
-    const on = i < 7;
-    art += '<rect' + (on ? ' class="c' + i + '"' : '') + ' x="' + (x + 210 + i * 12) + '" y="' + (sy + 8) + '" width="8" height="14" rx="2" fill="' + (on ? C.foam : C.faint) + '"' + (on ? '' : ' opacity=".35"') + '/>';
-    if (on) css += '@keyframes c' + i + '{0%,' + (8 + i * 7) + '%{opacity:.25}' + (11 + i * 7) + '%,92%{opacity:1}100%{opacity:.25}}.c' + i + '{animation:c' + i + ' 6s linear infinite}';
-  }
-  return frame('c', '▸ 03', 'Codex HUD', 'A terminal window. A prompt waits with a blinking cursor above a one-line status footer with a context meter.', art, css);
+  return poster({
+    title: 'Codex HUD', label: 'TERMINAL', desc: 'A terminal with a command prompt and a one-line workspace display.',
+    sky: '#223964', glow: '#388d9d', accent: '#8ae5e1',
+    drawing: `<g transform="translate(305 23) scale(.63 .74)">
+      <rect x="61" y="22" width="298" height="128" rx="13" fill="#141933" stroke="#a6f5ee" stroke-width="2.6"/>
+      <path d="M62 53h296" stroke="#81c2d8" opacity=".6"/>
+      <path d="M80 38h.1" stroke="#ff9078" stroke-width="10"/>
+      <path d="M96 38h.1" stroke="#ffce88" stroke-width="10"/>
+      <path d="M112 38h.1" stroke="#9be8e6" stroke-width="10"/>
+      <path d="M84 72l15 11-15 11" stroke="#fff4d4" stroke-width="6"/>
+      <path class="cursor" d="M112 95h21" stroke="#96f4ed" stroke-width="5"/>
+      <path d="M80 124h73m12 0h36" stroke="#98e6ed" stroke-width="9"/>
+      <path d="M233 124h64" stroke="#ffbe8f" stroke-width="10" stroke-linecap="butt" stroke-dasharray="8 4"/>
+      <path d="M305 124h34" stroke="#495e7c" stroke-width="10" stroke-linecap="butt" stroke-dasharray="8 4"/></g>`,
+    css: '@keyframes blink{50%{opacity:.22}}.cursor{animation:blink 2.6s ease-in-out infinite}',
+  });
+}
+
+export function wire() {
+  // Two turns echo the feed's two days, with noon at the bottom.
+  const point = t => {
+    const angle = t * 2 * Math.PI, radius = 80 - 32 * t;
+    return [Math.round(406 + Math.sin(angle) * radius), Math.round(91 - Math.cos(angle) * radius)];
+  };
+  const spiral = Array.from({ length: 161 }, (_, i) => point(i / 80).join(' ')).join(' ');
+  const events = [.06, .17, .34, .4, .59, .7, .88, 1.12, 1.27, 1.54, 1.79].map((t, i) => {
+    const [x, y] = point(t);
+    const color = ['#ffba7a', '#ff8583', '#a7ddff'][i % 3];
+    return `<circle cx="${x}" cy="${y}" r="${i % 4 === 0 ? 7 : 4}" fill="${color}"/>`;
+  });
+  return poster({
+    title: 'AI wire', label: 'LIVE FEED', desc: 'Two days of stories plotted along a spiral.',
+    sky: '#453161', glow: '#ae5972', accent: '#ffb9ae',
+    drawing: `
+      <path d="M406 11v159M326 91h160M350 35l112 112M350 147l112-112" stroke="#f5bfcd" opacity=".36"/>
+      <path d="M${spiral}" stroke="#ffd5d3" stroke-width="2.4"/>
+      <path class="sweep" d="M${spiral}" pathLength="100" stroke="#fff2ba" stroke-width="4" stroke-dasharray="8 92"/>
+      ${events.join('')}`,
+    css: '@keyframes day{to{stroke-dashoffset:100}}.sweep{animation:day 12s linear infinite}',
+  });
 }

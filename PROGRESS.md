@@ -6,8 +6,18 @@
 - [x] GitHub profile README elegance overhaul
 - [x] AWS Certified AI Practitioner exam passed (2026-07-24; credential issued Aug 2026)
 - [x] Film-strip profile redesign (2026-12-03)
+- [x] Seoul skyline and four interactive project links (2026-12-13)
 
 ## Session Log
+
+### 2026-12-13
+
+- Drew the skyline and train in SVG with a separate composition for narrow
+  screens. Documented the [artwork and build steps](tools/art/README.md).
+- Added AI wire to the project grid and linked two engineering notes. Grouped
+  activity, study plans, and credentials in expandable sections.
+- Checked GitHub's rendered Markdown in light and dark themes. Rebuilt the
+  contribution cards and verified that all three synced sections stayed intact.
 
 ### 2026-12-04
 

@@ -10,6 +10,8 @@
 
 ## Completed
 
+- [x] Refresh the profile with the Seoul skyline, four project links, and
+      selected engineering notes (2026-12-13)
 - [x] Leave the answers posted to type-challenges out of the issue count of
       the contribution card (2026-12-04)
 - [x] Write the two counts into the alt text of the contribution card, so a

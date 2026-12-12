@@ -1,32 +1,37 @@
-# <picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/hero-phone.svg"><img alt="Brandon Wie. From moving pictures to machines that understand them. A strip of film shows a walking figure exposed again and again: first as a solid shape, then as joints and lines, and at the end inside a detection frame. A scale below it runs from film school in 2004 to AI in 2026." src="./assets/hero.svg"></picture>
+# <picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/hero-phone.svg"><img alt="Brandon Wie · Seoul, Korea. A train crosses the Han River at sunset beneath N Seoul Tower." src="./assets/hero.svg"></picture>
 
-I’m Seokhyun Wie. I go by Brandon. I studied cinematography, and in 2019 I started writing software. Today I’m a **full-stack AI engineer at [Playtag](https://www.playtag.ai)** in Seoul.
+**I studied cinematography. Now I build software that can follow a person through a shot.**
+
+I’m Seokhyun “Brandon” Wie, a **full-stack AI engineer at [Playtag](https://www.playtag.ai)**. I work on the interface, backend, and infrastructure for [mono_xyz](https://monoxyz.ai). Ask a question about a video and it takes you to the moment that answers it.
 
 [Engineering notes](https://brandonwie.dev) · [About me](https://brandonwie.dev/about) · [LinkedIn](https://www.linkedin.com/in/brandonwie/)
-
-## Now showing
-
-I work on [mono_xyz](https://monoxyz.ai), AI video analytics for human behavior, across product, backend, and infrastructure. Film school taught me to pay attention to how a person moves through a frame. Now I build the product around models that pay the same attention.
 
 ## Selected work
 
 <p align="center">
-  <a href="https://brandonwie.dev/system/b3"><img src="./assets/frame-b3.svg" width="32%" alt="B3. A film frame holding a field of linked nodes, with one path through them lit."></a>
-  <a href="https://crucio.brandonwie.dev/pipeline"><img src="./assets/frame-crucio.svg" width="32%" alt="Crucio. A film frame holding a pipeline diagram: stages in a row that feed a retriever and its stores."></a>
-  <a href="https://github.com/brandonwie/codex-hud"><img src="./assets/frame-codex-hud.svg" width="32%" alt="Codex HUD. A film frame holding a terminal window with a one-line status footer."></a>
+  <a href="https://brandonwie.dev/system/b3"><img src="./assets/frame-b3.svg" width="49%" alt="B3 architecture map"></a>
+  <a href="https://crucio.brandonwie.dev/pipeline"><img src="./assets/frame-crucio.svg" width="49%" alt="Explore the Crucio pipeline"></a>
+  <br>
+  <a href="https://github.com/brandonwie/codex-hud"><img src="./assets/frame-codex-hud.svg" width="49%" alt="Codex HUD on GitHub"></a>
+  <a href="https://brandonwie.dev/wire"><img src="./assets/frame-wire.svg" width="49%" alt="AI wire live feed"></a>
 </p>
 
-**[B3](https://brandonwie.dev/system/b3)** · My knowledge system for coding agents. It keeps rules, skills, decisions, and memory in sync across the agents I work with every day. The link opens a public map of how it fits together.
+**[B3](https://brandonwie.dev/system/b3)** · See how I share one set of rules, skills, and project memory across coding agents.
 
-**[Crucio](https://crucio.brandonwie.dev/pipeline)** · A working AI app for knowledge pipelines. Its pipeline view follows a note through PII scanning, guardrails, classification, and hybrid retrieval, with the tracing stack that watches each step.
+**[Crucio](https://crucio.brandonwie.dev/pipeline)** · Trace a note through privacy checks, classification, and hybrid search in a live AI pipeline.
 
-**[Codex HUD](https://github.com/brandonwie/codex-hud)** · A workspace HUD for the OpenAI Codex CLI. It prints one compact status line: the model, reasoning effort, Git state, context use, and usage pace.
+**[Codex HUD](https://github.com/brandonwie/codex-hud)** · Check your model, Git branch, context use, and rate limits in a single terminal line.
 
-**From my notebook** · Two sessions committed to one repository at the same moment. The loud failure was the easy one. The quiet one handed my staged files to the other session’s commit. [The pre-commit hook race that put my files in someone else’s commit](https://brandonwie.dev/posts/git-pre-commit-parallel-session-head-race)
+**[AI wire](https://brandonwie.dev/wire)** · I plotted 48 hours of AI news from Hacker News, Hugging Face, and Bluesky on a spiral.
 
-## Credits
+## Field notes
 
-My name is in the credits of a few tools I use every day. A filename once fooled a Git status parser into treating the working tree as clean and dropping the entries that followed it. [Read the RTK fix](https://github.com/rtk-ai/rtk/pull/5140).
+- [Two agents, one Git index](https://brandonwie.dev/posts/git-pre-commit-parallel-session-head-race) — A slow pre-commit hook put my staged files in the other session’s commit.
+- [When does an agent mistake deserve a rule?](https://brandonwie.dev/posts/a-harness-that-fixes-itself) — How I track repeat mistakes and retire rules that stop helping.
+
+## Open source
+
+A file named `nothing to commit, working tree clean` made RTK hide every change listed after it. [I fixed the parser](https://github.com/rtk-ai/rtk/pull/5140).
 
 <!-- sync-profile:oss:start -->
 
@@ -62,7 +67,28 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 <!-- sync-profile:oss:end -->
 
-## In development
+<details>
+<summary>Public contribution totals and activity</summary>
+
+These totals update daily and cover public repositories owned by others. The issue count excludes my answers on type-challenges.
+
+<picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./profile/stats-phone.svg"><img alt="Two counts on a strip of film: 5 merged pull requests, and 18 issues opened in other owners’ public repositories" src="./profile/stats.svg"></picture>
+
+<!-- github-contribution-snake -->
+<p align="center">
+ <picture>
+   <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake-dark.svg" />
+   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
+   <img alt="Animation of a snake eating the squares of my GitHub contribution graph" src="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
+ </picture>
+</p>
+
+</details>
+
+---
+
+<details>
+<summary>What I’m studying</summary>
 
 <!-- sync-profile:goals:start -->
 
@@ -74,9 +100,7 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 <!-- sync-profile:goals:end -->
 
-**Professional** — I want to grow in MLOps and AI engineering. I plan to use my backend and DevOps experience to build and operate AI systems.
-
-## Training
+</details>
 
 <!-- sync-profile:certifications:start -->
 
@@ -95,24 +119,4 @@ My name is in the credits of a few tools I use every day. A filename once fooled
 
 <!-- sync-profile:certifications:end -->
 
-## Dailies
-
-Dailies are the raw footage a crew watches at the end of each shooting day. These are mine: a running total, refreshed each day, of my merged pull requests and of the issues I opened in other owners’ public repositories. The issue count leaves out the answers I posted to type-challenges, where an answer is an issue.
-
-<picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./profile/stats-phone.svg"><img alt="Two counts on a strip of film: 5 merged pull requests, and 18 issues opened in other owners’ public repositories" src="./profile/stats.svg"></picture>
-
-<details>
-<summary>Watch the contribution snake</summary>
-
-<!-- github-contribution-snake -->
-<p align="center">
- <picture>
-   <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake-dark.svg" />
-   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
-   <img alt="Animation of a snake eating the squares of my GitHub contribution graph" src="https://raw.githubusercontent.com/brandonwie/brandonwie/output-snake/github-contribution-grid-snake.svg" />
- </picture>
-</p>
-
-</details>
-
-<p align="center"><sub>Shot on location in Seoul.</sub></p>
+<p align="center"><sub>Made in Seoul &nbsp;·&nbsp; <a href="https://github.com/brandonwie/brandonwie/tree/main/tools/art">Behind the skyline</a></sub></p>
