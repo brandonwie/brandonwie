@@ -72,7 +72,7 @@ A file named `nothing to commit, working tree clean` made RTK hide every change 
 
 These totals update daily and cover public repositories owned by others. The issue count excludes my answers on type-challenges.
 
-<picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./profile/stats-phone.svg"><img alt="Two counts on a strip of film: 5 merged pull requests, and 18 issues opened in other owners’ public repositories" src="./profile/stats.svg"></picture>
+<picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 929px)" srcset="./profile/stats-phone.svg"><img alt="Two counts on a strip of film: 5 merged pull requests, and 19 issues opened in other owners’ public repositories" src="./profile/stats.svg"></picture>
 
 <!-- github-contribution-snake -->
 <p align="center">
